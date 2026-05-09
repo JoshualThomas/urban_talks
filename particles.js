@@ -1,19 +1,16 @@
 import * as THREE from 'three';
 
+const THEMES = {
+  dark:  { base: new THREE.Color(0x1E3A8A), fast: new THREE.Color(0xD4AF37), slow: new THREE.Color(0x001B2A) },
+  light: { base: new THREE.Color(0xE0E0E0), fast: new THREE.Color(0xC9A84C), slow: new THREE.Color(0xFFFFFF) },
+};
+function getTheme(){ return document.documentElement.getAttribute('data-theme')||'dark'; }
+let currentPalette = THEMES[getTheme()];
+
 const CONFIG = {
-  particleCount: 1500,
-  fieldSize: 50,
-  baseSize: 1.8,
-  cursorRadius: 8,
-  cursorForce: 0.15,
-  attractForce: 0.08,
-  dampening: 0.96,
-  returnForce: 0.005,
-  colorBase: new THREE.Color(0x1E3A8A),
-  colorFast: new THREE.Color(0xD4AF37),
-  colorSlow: new THREE.Color(0x001B2A),
-  depthLayers: 5,
-  parallax: 0.02,
+  particleCount: 1500, fieldSize: 50, baseSize: 1.8,
+  cursorRadius: 8, cursorForce: 0.15, attractForce: 0.08,
+  dampening: 0.96, returnForce: 0.005, depthLayers: 5, parallax: 0.02,
 };
 
 const mouseNDC = new THREE.Vector2(0, 0);
@@ -44,7 +41,7 @@ for (let i = 0; i < N; i++) {
   pos[i3] = home[i3] = x; pos[i3+1] = home[i3+1] = y; pos[i3+2] = home[i3+2] = z;
   vel[i3] = vel[i3+1] = vel[i3+2] = 0;
   depths[i] = d;
-  const c = new THREE.Color().lerpColors(CONFIG.colorBase, CONFIG.colorSlow, Math.random());
+  const c = new THREE.Color().lerpColors(currentPalette.base, currentPalette.slow, Math.random());
   cols[i3] = c.r; cols[i3+1] = c.g; cols[i3+2] = c.b;
   sizes[i] = CONFIG.baseSize * (1 - d * 0.6) * (0.5 + Math.random() * 0.5);
 }
@@ -116,8 +113,8 @@ function animate() {
     p[i3] += vel[i3]; p[i3+1] += vel[i3+1]; p[i3+2] += vel[i3+2];
 
     const spd = Math.min(Math.sqrt(vel[i3]*vel[i3]+vel[i3+1]*vel[i3+1])*15, 1);
-    const bc = new THREE.Color().lerpColors(CONFIG.colorBase, CONFIG.colorSlow, depths[i]);
-    const fc = new THREE.Color().lerpColors(bc, CONFIG.colorFast, spd);
+    const bc = new THREE.Color().lerpColors(currentPalette.base, currentPalette.slow, depths[i]);
+    const fc = new THREE.Color().lerpColors(bc, currentPalette.fast, spd);
     c[i3] = fc.r+spd*0.3; c[i3+1] = fc.g; c[i3+2] = fc.b;
   }
   geo.attributes.position.needsUpdate = true;
@@ -150,7 +147,10 @@ window.addEventListener('resize', ()=>{
   renderer.setSize(window.innerWidth,window.innerHeight);
 });
 
-// Expose burst function for app.js
+// Theme observer
+new MutationObserver(()=>{ currentPalette = THEMES[getTheme()]; }).observe(document.documentElement, {attributes:true,attributeFilter:['data-theme']});
+
+// Expose burst function
 window.particleBurst = function() {
   for(let i=0;i<N;i++){const i3=i*3;vel[i3]+=(Math.random()-.5)*.6;vel[i3+1]+=(Math.random()-.5)*.6}
 };

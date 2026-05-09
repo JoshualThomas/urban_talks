@@ -18,7 +18,7 @@
     <div class="login-container">
       <div class="login-card card">
         <div class="login-logo">
-          <span class="logo-icon-large">🏛️</span>
+          <img src="logo.png" alt="UrbanTalk" class="logo-img-large" />
           <h1 class="login-title">Urban<span class="gold-text">Talk</span></h1>
           <p class="login-subtitle">Smart City Issue Reporting Platform</p>
         </div>
@@ -46,7 +46,7 @@
   <!-- ============ APP VIEW ============ -->
   <div id="app-view" class="view" style="display:none">
     <nav class="navbar" id="navbar">
-      <div class="nav-logo"><span class="logo-emoji">🏛️</span><span class="logo-text">Urban<span class="gold-text">Talk</span></span></div>
+      <div class="nav-logo"><img src="logo.png" alt="" class="logo-img-sm" /><span class="logo-text">Urban<span class="gold-text">Talk</span></span></div>
       <ul class="nav-links">
         <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home',event)">Home</a></li>
         <li id="report-nav-item"><a href="#" class="nav-link" data-page="report" onclick="showPage('report',event)">Report</a></li>
@@ -62,15 +62,17 @@
 
     <!-- HOME -->
     <section id="page-home" class="page active-page">
-      <div class="hero-section" style="background-image:url('hero-bg.png')">
+      <!-- Hero with fading background -->
+      <div class="hero-section">
+        <div class="hero-bg-img"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content anim-fade-up">
           <p class="hero-tagline">SMART CITY • COMMUNITY DRIVEN</p>
           <h1 class="hero-title"><span class="title-line">Transparent. Efficient.</span><span class="title-line gold-text">Citizen First.</span></h1>
           <p class="hero-description">A single platform to report urban issues, track progress, and ensure accountability in your city.</p>
           <div class="hero-buttons">
-            <button class="btn btn-gold" onclick="showPage('report')"><span>🚀 Report an Issue</span></button>
-            <button class="btn btn-outline-light" onclick="showPage('track')"><span>📊 Track Issues</span></button>
+            <button class="btn btn-gold" onclick="showPage('track')"><span>📊 Track Issues</span></button>
+            <button class="btn btn-outline-light" onclick="document.getElementById('analytics-section').scrollIntoView({behavior:'smooth'})"><span>📈 View Analytics</span></button>
           </div>
         </div>
         <div class="hero-stats anim-fade-up delay-2">
@@ -81,6 +83,39 @@
           <div class="stat-item"><span class="stat-number" id="stat-pending">0</span><span class="stat-label">Pending</span></div>
         </div>
       </div>
+
+      <!-- Analytics Section -->
+      <div class="content-section" id="analytics-section">
+        <div class="section-header reveal"><p class="section-label">ANALYTICS</p><h2 class="section-title">City Issue <span class="gold-text">Dashboard</span></h2></div>
+        <div class="analytics-grid">
+          <div class="chart-card card reveal">
+            <h3>Resolution Rate</h3>
+            <canvas id="chart-resolution" width="400" height="250"></canvas>
+          </div>
+          <div class="chart-card card reveal">
+            <h3>Issues by Category</h3>
+            <canvas id="chart-categories" width="400" height="250"></canvas>
+          </div>
+          <div class="chart-card card reveal">
+            <h3>Status Breakdown</h3>
+            <canvas id="chart-status" width="400" height="250"></canvas>
+          </div>
+          <div class="chart-card card reveal">
+            <h3>Impact Distribution</h3>
+            <canvas id="chart-impact" width="400" height="250"></canvas>
+          </div>
+        </div>
+        <div class="analytics-summary card reveal">
+          <div class="summary-row">
+            <div class="summary-stat"><span class="summary-value" id="analytics-total">0</span><span class="summary-label">Total Reported</span></div>
+            <div class="summary-stat"><span class="summary-value" id="analytics-resolved">0</span><span class="summary-label">Completed</span></div>
+            <div class="summary-stat"><span class="summary-value" id="analytics-rate">0%</span><span class="summary-label">Resolution Rate</span></div>
+            <div class="summary-stat"><span class="summary-value" id="analytics-avg-votes">0</span><span class="summary-label">Avg Votes/Issue</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
       <div class="content-section">
         <div class="section-header reveal"><p class="section-label">ABOUT</p><h2 class="section-title">What is <span class="gold-text">UrbanTalk</span>?</h2></div>
         <div class="about-text reveal"><p>UrbanTalk focuses on making cities inclusive, safe, resilient, and sustainable. Citizens report real-world urban issues and track them through to verified resolution with full transparency.</p></div>
@@ -155,9 +190,9 @@
         <div class="impact-legend card">
           <h4>Impact Legend (by votes)</h4>
           <div class="legend-items">
-            <span class="legend-item"><span class="legend-dot high"></span> High (5+ votes)</span>
-            <span class="legend-item"><span class="legend-dot medium"></span> Medium (2-4)</span>
-            <span class="legend-item"><span class="legend-dot low"></span> Low (0-1)</span>
+            <span class="legend-item"><span class="legend-dot high"></span> High (61-100+ votes)</span>
+            <span class="legend-item"><span class="legend-dot medium"></span> Medium (31-60)</span>
+            <span class="legend-item"><span class="legend-dot low"></span> Low (0-30)</span>
             <span class="legend-item"><span class="legend-dot completed"></span> Completed</span>
           </div>
         </div>
@@ -168,7 +203,7 @@
 
   <div id="toast-container"></div>
 
-  <!-- Proof Viewer Modal -->
+  <!-- Proof Modal -->
   <div id="proof-modal" class="modal" style="display:none">
     <div class="modal-content card">
       <button class="modal-close" onclick="closeProofModal()">✕</button>
