@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UrbanTalk — Report urban issues, track progress, and help build a smarter city." />
+  <title>UrbanTalk — Smart City Issue Reporting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ============ LOGIN VIEW ============ -->
+  <div id="login-view" class="view">
+    <div class="login-container">
+      <div class="login-card card">
+        <div class="login-logo">
+          <span class="logo-icon-large">🏛️</span>
+          <h1 class="login-title">Urban<span class="gold-text">Talk</span></h1>
+          <p class="login-subtitle">Smart City Issue Reporting Platform</p>
+        </div>
+        <div class="login-form">
+          <div class="form-group">
+            <label for="login-role">Login As</label>
+            <select id="login-role"><option value="user">🧑 Public User</option><option value="admin">🔐 Admin</option></select>
+          </div>
+          <div class="form-group" id="password-group" style="display:none">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter admin password" />
+          </div>
+          <div class="form-group" id="admin-location-group" style="display:none">
+            <label for="admin-location-input">Admin Location / Jurisdiction</label>
+            <input type="text" id="admin-location-input" placeholder="e.g. Bangalore South Zone" />
+          </div>
+          <button class="btn btn-gold btn-full" id="login-btn"><span>Login</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <p class="login-hint" id="login-hint"></p>
+        </div>
+        <div class="login-footer"><p>Report • Track • Resolve — Together</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ APP VIEW ============ -->
+  <div id="app-view" class="view" style="display:none">
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo"><span class="logo-emoji">🏛️</span><span class="logo-text">Urban<span class="gold-text">Talk</span></span></div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home',event)">Home</a></li>
+        <li id="report-nav-item"><a href="#" class="nav-link" data-page="report" onclick="showPage('report',event)">Report</a></li>
+        <li><a href="#" class="nav-link" data-page="track" onclick="showPage('track',event)">Track</a></li>
+        <li id="admin-nav-item" style="display:none"><a href="#" class="nav-link" data-page="admin" onclick="showPage('admin',event)">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+        <span class="role-badge" id="role-badge"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Logout</button>
+      </div>
+    </nav>
+
+    <!-- HOME -->
+    <section id="page-home" class="page active-page">
+      <div class="hero-section" style="background-image:url('hero-bg.png')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content anim-fade-up">
+          <p class="hero-tagline">SMART CITY • COMMUNITY DRIVEN</p>
+          <h1 class="hero-title"><span class="title-line">Transparent. Efficient.</span><span class="title-line gold-text">Citizen First.</span></h1>
+          <p class="hero-description">A single platform to report urban issues, track progress, and ensure accountability in your city.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-gold" onclick="showPage('report')"><span>🚀 Report an Issue</span></button>
+            <button class="btn btn-outline-light" onclick="showPage('track')"><span>📊 Track Issues</span></button>
+          </div>
+        </div>
+        <div class="hero-stats anim-fade-up delay-2">
+          <div class="stat-item"><span class="stat-number" id="stat-total">0</span><span class="stat-label">Total Issues</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><span class="stat-number" id="stat-resolved">0</span><span class="stat-label">Resolved</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><span class="stat-number" id="stat-pending">0</span><span class="stat-label">Pending</span></div>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="section-header reveal"><p class="section-label">ABOUT</p><h2 class="section-title">What is <span class="gold-text">UrbanTalk</span>?</h2></div>
+        <div class="about-text reveal"><p>UrbanTalk focuses on making cities inclusive, safe, resilient, and sustainable. Citizens report real-world urban issues and track them through to verified resolution with full transparency.</p></div>
+        <div class="feature-cards">
+          <div class="feature-card card reveal"><div class="card-icon">📝</div><h3>Report Issues</h3><p>Submit problems anonymously with photos and location details.</p></div>
+          <div class="feature-card card reveal"><div class="card-icon">📊</div><h3>Track & Verify</h3><p>Vote on issues, watch admin proof uploads, and verify resolutions.</p></div>
+          <div class="feature-card card reveal"><div class="card-icon">🤝</div><h3>Community Action</h3><p>Majority verification ensures only genuinely resolved issues are marked complete.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="page-report" class="page">
+      <div class="page-container">
+        <div class="section-header"><p class="section-label">REPORT</p><h2 class="section-title">📝 Submit an <span class="gold-text">Issue</span></h2></div>
+        <div class="report-layout">
+          <div class="form-card card">
+            <form id="issue-form">
+              <div class="form-group"><label for="input-title">📝 Issue Title</label><input type="text" id="input-title" placeholder="e.g. Broken street light on MG Road" required /></div>
+              <div class="form-row">
+                <div class="form-group"><label for="input-category">📂 Category</label><select id="input-category"><option>🗑️ Garbage</option><option>🚧 Road Damage</option><option>💡 Street Light</option><option>🌫️ Pollution</option><option>🚱 Water Leakage</option><option>🐕 Stray Animal</option><option>🚨 Safety</option></select></div>
+                <div class="form-group"><label for="input-location">📍 Location</label><input type="text" id="input-location" placeholder="e.g. Sector 12, Near Park" /></div>
+              </div>
+              <div class="form-group"><label for="input-description">📄 Description</label><textarea id="input-description" rows="4" placeholder="Describe the issue in detail..."></textarea></div>
+              <div class="form-group"><label for="input-image">📷 Upload Image</label><div class="custom-file-input"><input type="file" id="input-image" accept="image/*" /><span class="file-label" id="file-label">Choose a file...</span><span class="file-btn">Browse</span></div></div>
+              <button type="submit" class="btn btn-gold btn-full"><span>🚀 Submit Issue</span></button>
+            </form>
+          </div>
+          <div class="tips-card card">
+            <h3>💡 Tips for Better Reports</h3>
+            <ul><li>Provide a clear, specific title</li><li>Upload a photo for faster response</li><li>Choose the correct category</li><li>Enter an accurate location</li><li>Describe when the issue started</li><li>Your report is completely anonymous</li></ul>
+            <div class="tip-stat"><div class="tip-icon">⚡</div><p>Issues with images get resolved <strong>2x faster</strong></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK -->
+    <section id="page-track" class="page">
+      <div class="page-container">
+        <div class="section-header"><p class="section-label">TRACK</p><h2 class="section-title">📊 Track <span class="gold-text">Issues</span></h2></div>
+        <div class="filter-bar card">
+          <div class="status-filters">
+            <button class="filter-btn active" onclick="setStatusFilter('All',this)">All</button>
+            <button class="filter-btn" onclick="setStatusFilter('Pending',this)">🟡 Pending</button>
+            <button class="filter-btn" onclick="setStatusFilter('In Progress',this)">🔵 In Progress</button>
+            <button class="filter-btn" onclick="setStatusFilter('Verification Pending',this)">🟣 Verification</button>
+            <button class="filter-btn" onclick="setStatusFilter('Completed',this)">🟢 Completed</button>
+          </div>
+          <select id="filter-category" onchange="displayIssues()"><option>All</option><option>Garbage</option><option>Road Damage</option><option>Street Light</option><option>Pollution</option><option>Water Leakage</option><option>Stray Animal</option><option>Safety</option></select>
+        </div>
+        <div id="issue-list" class="issue-list"></div>
+        <div id="no-issues" class="empty-state" style="display:none"><div class="empty-icon">📭</div><h3>No Issues Found</h3><p>No issues match your filters.</p><button class="btn btn-gold" onclick="showPage('report')">Report the First Issue</button></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="page-admin" class="page">
+      <div class="page-container">
+        <div class="section-header">
+          <p class="section-label">ADMIN DASHBOARD</p>
+          <h2 class="section-title">🛠️ <span class="gold-text" id="admin-location-display">Admin Panel</span></h2>
+          <p class="admin-subtitle" id="admin-subtitle"></p>
+        </div>
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card card"><div class="admin-stat-icon">📋</div><h3 id="admin-total">0</h3><p>Total</p></div>
+          <div class="admin-stat-card card"><div class="admin-stat-icon">🔴</div><h3 id="admin-high">0</h3><p>High Impact</p></div>
+          <div class="admin-stat-card card"><div class="admin-stat-icon">🟠</div><h3 id="admin-medium">0</h3><p>Medium</p></div>
+          <div class="admin-stat-card card"><div class="admin-stat-icon">🟡</div><h3 id="admin-low">0</h3><p>Low</p></div>
+          <div class="admin-stat-card card"><div class="admin-stat-icon">🟢</div><h3 id="admin-resolved">0</h3><p>Completed</p></div>
+        </div>
+        <div class="impact-legend card">
+          <h4>Impact Legend (by votes)</h4>
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-dot high"></span> High (5+ votes)</span>
+            <span class="legend-item"><span class="legend-dot medium"></span> Medium (2-4)</span>
+            <span class="legend-item"><span class="legend-dot low"></span> Low (0-1)</span>
+            <span class="legend-item"><span class="legend-dot completed"></span> Completed</span>
+          </div>
+        </div>
+        <div id="admin-list" class="issue-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Proof Viewer Modal -->
+  <div id="proof-modal" class="modal" style="display:none">
+    <div class="modal-content card">
+      <button class="modal-close" onclick="closeProofModal()">✕</button>
+      <h3 id="proof-modal-title">Resolution Proof</h3>
+      <div id="proof-modal-body"></div>
+      <div id="proof-modal-actions"></div>
+    </div>
+  </div>
+
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
+  <script type="module" src="particles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UrbanTalk</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🏙️ UrbanTalk</h2>
+    <div>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('report')">Report</button>
+        <button onclick="showPage('track')">Track</button>
+        <button id="adminBtn" onclick="showPage('admin')">Admin</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>🏙️ Build a Better Smart City With Problems free</h1>
+        <p>Report problems, track progress, and improve your community.</p>
+        <button onclick="showPage('report')">🚀 Report an Issue</button>
+    </div>
+
+    <!-- SDG INFO -->
+    <div class="section">
+        <h2></h2>
+        <p>About UrbanTalk
+            As urban faces more issues on garbages,roads,streetlight,pollution etc. we focuses on making cities inclusive,
+            safe, resilient, and sustainable. This platform helps citizens
+            contribute by reporting real-world urban issues.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="cards">
+        <div class="card">
+            <h3>📝 Report Issues</h3>
+            <p>Submit problems like garbage, potholes, or street light failures.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Track Progress</h3>
+            <p>Monitor issue status from pending to resolved.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Community Action</h3>
+            <p>Engage with others through comments and voting.</p>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div>
+            <h2 id="totalIssues">0</h2>
+            <p>Total Issues</p>
+        </div>
+        <div>
+            <h2 id="resolvedIssues">0</h2>
+            <p>Resolved</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- REPORT -->
+<div id="report" class="page hidden">
+
+    <h2 class="page-title">📝 Report an Issue</h2>
+
+    <div class="report-container">
+
+        <!-- FORM CARD -->
+        <div class="form-card">
+            <form id="issueForm">
+
+                <label>📝 Issue Title</label>
+                <input type="text" id="title" placeholder="Enter issue title" required>
+
+                <label>📂 Category</label>
+                <select id="category">
+                    <option>🗑️ Garbage</option>
+                    <option>🚧 Road Damage</option>
+                    <option>💡 Street Light</option>
+                    <option>🌫️ Pollution</option>
+                    <option>🚱 Water Leakage</option>
+                    <option>🐕 Stray Animal</option>
+                    <option>🚨 Safety</option>
+                </select>
+                <label>👤Name</label>
+                <input type="text" id="userName" placeholder="Enter your name">
+
+                <label>📧 Email</label>
+                <input type="email" id="userEmail" placeholder="Enter your email">
+
+                <label>📄 Description</label>
+                <textarea id="description" placeholder="Describe the issue..."></textarea>
+
+                <label>📍 Location</label>
+                <input type="text" id="location" placeholder="Enter location">
+
+                <label>📷 Upload Image</label>
+                <input type="file" id="image" class="file-input">
+
+                <button type="submit" class="submit-btn">🚀 Submit Issue</button>
+
+            </form>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <div class="info-card">
+            <h3>💡 Tips</h3>
+            <ul>
+                <li>Provide clear description</li>
+                <li>Upload image for better response</li>
+                <li>Use correct category</li>
+                <li>Enter accurate location</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TRACK -->
+<div id="track" class="page hidden">
+    <h2>Track Issues</h2>
+    <div class="filters">
+        <div class="status-filters">
+        <button onclick="setStatusFilter('All')">All</button>
+        <button onclick="setStatusFilter('Pending')">🟡 Pending</button>
+        <button onclick="setStatusFilter('In Progress')">🔵 In Progress</button>
+        <button onclick="setStatusFilter('Resolved')">🟢 Resolved</button>
+    </div>
+    
+
+    <select id="filterCategory" onchange="displayIssues()">
+        <option>All</option>
+        <option>Garbage</option>
+        <option>Road Damage</option>
+        <option>Street Light</option>
+        <option>Pollution</option>
+    </select>
+
+</div>
+
+    
+
+    <div id="issueList"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page hidden">
+    <h2 class="page-title">🛠️ Admin Dashboard</h2>
+
+    <div class="admin-stats">
+        <div class="stat-box">
+            <h3 id="adminTotal">0</h3>
+            <p>Total Issues</p>
+        </div>
+        <div class="stat-box">
+            <h3 id="adminPending">0</h3>
+            <p>Pending</p>
+        </div>
+        <div class="stat-box">
+            <h3 id="adminResolved">0</h3>
+            <p>Resolved</p>
+        </div>
+    </div>
+
+    <div id="adminList"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

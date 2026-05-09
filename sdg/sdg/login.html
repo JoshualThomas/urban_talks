@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - UrbanTalk</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <div class="icon">🏙️</div>
+    <h2>Urban talk Login</h2>
+
+    <select id="role">
+        <option value="user"> Public User</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    
+</div>
+
+<script>
+function login() {
+    let role = document.getElementById("role").value;
+    let pass = document.getElementById("password").value;
+
+    if (role === "admin" && pass === "admin123") {
+        localStorage.setItem("role", "admin");
+        window.location = "index.html";
+    } 
+    else if (role === "user") {
+        localStorage.setItem("role", "user");
+        window.location = "index.html";
+    } 
+    else {
+        alert("Wrong password!");
+    }
+}
+</script>
+
+</body>
+</html>
